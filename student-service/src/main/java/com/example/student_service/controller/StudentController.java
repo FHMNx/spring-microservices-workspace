@@ -1,5 +1,6 @@
 package com.example.student_service.controller;
 
+import com.example.student_service.dto.StudentDTO;
 import com.example.student_service.model.Student;
 import com.example.student_service.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,4 +31,10 @@ public class StudentController {
     public ResponseEntity<Student> getStudentById(@PathVariable Integer id){
         return new ResponseEntity<>(studentService.getStudentById(id) , HttpStatus.OK);
     }
+
+    @GetMapping("/details/{id}")
+    public ResponseEntity<StudentDTO> getStudentByDetails(@PathVariable Integer id){
+        return new ResponseEntity<>(studentService.getStudentDetailsById(id) , HttpStatus.OK);
+    }
+
 }
